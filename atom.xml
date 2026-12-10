@@ -4,7 +4,7 @@
  <title>Welcome to Coffeecat‘s Blog</title>
  <link href="https://jibenfa.github.io/atom.xml" rel="self"/>
  <link href="https://jibenfa.github.io"/>
- <updated>2026-12-10T02:01:01+00:00</updated>
+ <updated>2026-12-10T02:12:32+00:00</updated>
  <id>https://jibenfa.github.io</id>
  <author>
    <name>Coffeecat</name>
@@ -2727,7 +2727,8 @@ Total: 75.45MB
           &quot;http&quot;,
           &quot;tls&quot;,
           &quot;quic&quot;
-        ]
+        ],
+        &quot;routeOnly&quot;: true
       },
       &quot;tag&quot;: &quot;main&quot;
     },
