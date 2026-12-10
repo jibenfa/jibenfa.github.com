@@ -4,7 +4,7 @@
  <title>Welcome to Coffeecat‘s Blog</title>
  <link href="https://jibenfa.github.io/atom.xml" rel="self"/>
  <link href="https://jibenfa.github.io"/>
- <updated>2026-11-13T03:57:06+00:00</updated>
+ <updated>2026-12-10T02:01:01+00:00</updated>
  <id>https://jibenfa.github.io</id>
  <author>
    <name>Coffeecat</name>
@@ -2696,7 +2696,7 @@ Total: 75.45MB
   &quot;inbounds&quot;: [
     {
       &quot;port&quot;: 23456,
-      &quot;listen&quot;:&quot;127.0.0.1&quot;,
+      &quot;listen&quot;: &quot;127.0.0.1&quot;,
       &quot;protocol&quot;: &quot;vless&quot;,
       &quot;settings&quot;: {
         &quot;clients&quot;: [
@@ -2718,8 +2718,16 @@ Total: 75.45MB
       &quot;streamSettings&quot;: {
         &quot;network&quot;: &quot;ws&quot;,
         &quot;wsSettings&quot;: {
-        &quot;path&quot;: &quot;/mypath&quot;
+          &quot;path&quot;: &quot;/mypath&quot;
         }
+      },
+      &quot;sniffing&quot;: {
+        &quot;enabled&quot;: true,
+        &quot;destOverride&quot;: [
+          &quot;http&quot;,
+          &quot;tls&quot;,
+          &quot;quic&quot;
+        ]
       },
       &quot;tag&quot;: &quot;main&quot;
     },
@@ -2735,6 +2743,10 @@ Total: 75.45MB
   ],
   &quot;outbounds&quot;: [
     {
+      &quot;protocol&quot;: &quot;freedom&quot;,
+      &quot;tag&quot;: &quot;direct&quot;
+    },
+    {
       &quot;protocol&quot;: &quot;socks&quot;,
       &quot;settings&quot;: {
         &quot;servers&quot;: [
@@ -2747,52 +2759,80 @@ Total: 75.45MB
       &quot;tag&quot;: &quot;warp&quot;
     },
     {
-      &quot;protocol&quot;: &quot;freedom&quot;,
-      &quot;tag&quot;: &quot;direct&quot;
+      &quot;protocol&quot;: &quot;blackhole&quot;,
+      &quot;tag&quot;: &quot;block&quot;
     }
   ],
   &quot;routing&quot;: {
-    &quot;domainStrategy&quot;: &quot;AsIs&quot;,
+    &quot;domainStrategy&quot;: &quot;IPIfNonMatch&quot;,
     &quot;rules&quot;: [
       {
         &quot;type&quot;: &quot;field&quot;,
-        &quot;inboundTag&quot;:[&quot;main&quot;],
+        &quot;inboundTag&quot;: [
+          &quot;api&quot;
+        ],
+        &quot;outboundTag&quot;: &quot;api&quot;
+      },
+      {
+        &quot;type&quot;: &quot;field&quot;,
+        &quot;ip&quot;: [
+          &quot;geoip:cn&quot;,
+          &quot;geoip:private&quot;
+        ],
+        &quot;outboundTag&quot;: &quot;block&quot;
+      },
+      {
+        &quot;type&quot;: &quot;field&quot;,
+        &quot;domain&quot;: [
+          &quot;geosite:cn&quot;
+        ],
+        &quot;outboundTag&quot;: &quot;block&quot;
+      },
+      {
+        &quot;type&quot;: &quot;field&quot;,
+        &quot;user&quot;: [
+          &quot;nowarp&quot;
+        ],
+        &quot;outboundTag&quot;: &quot;direct&quot;
+      },
+      {
+        &quot;type&quot;: &quot;field&quot;,
+        &quot;inboundTag&quot;: [
+          &quot;main&quot;
+        ],
         &quot;outboundTag&quot;: &quot;direct&quot;,
         &quot;domain&quot;: [
           &quot;geosite:netflix&quot;,
           &quot;geosite:youtube&quot;,
-          &quot;openai.com&quot;,
-          &quot;*.openai.com&quot;,
-          &quot;chatgpt.com&quot;,
-          &quot;*.chatgpt.com&quot;
+          &quot;geosite:openai&quot;,
+          &quot;domain:openai.com&quot;,
+          &quot;domain:chatgpt.com&quot;
         ]
       },
       {
         &quot;type&quot;: &quot;field&quot;,
-        &quot;inboundTag&quot;:[&quot;main&quot;],
+        &quot;inboundTag&quot;: [
+          &quot;main&quot;
+        ],
         &quot;outboundTag&quot;: &quot;direct&quot;,
         &quot;ip&quot;: [
-            &quot;127.0.0.1&quot;, 
-            &quot;::1&quot;,
-            &quot;8.8.8.8&quot;,
-            &quot;8.8.4.4&quot;,
-            &quot;1.1.1.1&quot;
+          &quot;8.8.8.8&quot;,
+          &quot;8.8.4.4&quot;,
+          &quot;1.1.1.1&quot;
         ]
       },
       {
-        &quot;type&quot;:&quot;field&quot;,
-        &quot;inboundTag&quot;:[&quot;main&quot;],
-        &quot;outboundTag&quot;:&quot;warp&quot;,
-        &quot;network&quot;:&quot;tcp,udp&quot;
-      },
-      {
         &quot;type&quot;: &quot;field&quot;,
-        &quot;inboundTag&quot;: [&quot;api&quot;],
-        &quot;outboundTag&quot;: &quot;api&quot;
+        &quot;inboundTag&quot;: [
+          &quot;main&quot;
+        ],
+        &quot;outboundTag&quot;: &quot;warp&quot;,
+        &quot;network&quot;: &quot;tcp,udp&quot;
       }
     ]
   }
 }
+
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 
 &lt;p&gt;2.在nginx页面根目录下创建index.html，我这里是ubuntu，路径是：/usr/share/nginx/html/ ，内容如下：&lt;/p&gt;

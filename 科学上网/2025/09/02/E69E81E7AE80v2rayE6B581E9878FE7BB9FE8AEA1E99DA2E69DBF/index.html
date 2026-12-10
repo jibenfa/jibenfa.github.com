@@ -195,7 +195,7 @@ Total: 75.45MB
   "inbounds": [
     {
       "port": 23456,
-      "listen":"127.0.0.1",
+      "listen": "127.0.0.1",
       "protocol": "vless",
       "settings": {
         "clients": [
@@ -217,8 +217,16 @@ Total: 75.45MB
       "streamSettings": {
         "network": "ws",
         "wsSettings": {
-        "path": "/mypath"
+          "path": "/mypath"
         }
+      },
+      "sniffing": {
+        "enabled": true,
+        "destOverride": [
+          "http",
+          "tls",
+          "quic"
+        ]
       },
       "tag": "main"
     },
@@ -234,6 +242,10 @@ Total: 75.45MB
   ],
   "outbounds": [
     {
+      "protocol": "freedom",
+      "tag": "direct"
+    },
+    {
       "protocol": "socks",
       "settings": {
         "servers": [
@@ -246,52 +258,80 @@ Total: 75.45MB
       "tag": "warp"
     },
     {
-      "protocol": "freedom",
-      "tag": "direct"
+      "protocol": "blackhole",
+      "tag": "block"
     }
   ],
   "routing": {
-    "domainStrategy": "AsIs",
+    "domainStrategy": "IPIfNonMatch",
     "rules": [
       {
         "type": "field",
-        "inboundTag":["main"],
+        "inboundTag": [
+          "api"
+        ],
+        "outboundTag": "api"
+      },
+      {
+        "type": "field",
+        "ip": [
+          "geoip:cn",
+          "geoip:private"
+        ],
+        "outboundTag": "block"
+      },
+      {
+        "type": "field",
+        "domain": [
+          "geosite:cn"
+        ],
+        "outboundTag": "block"
+      },
+      {
+        "type": "field",
+        "user": [
+          "nowarp"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "type": "field",
+        "inboundTag": [
+          "main"
+        ],
         "outboundTag": "direct",
         "domain": [
           "geosite:netflix",
           "geosite:youtube",
-          "openai.com",
-          "*.openai.com",
-          "chatgpt.com",
-          "*.chatgpt.com"
+          "geosite:openai",
+          "domain:openai.com",
+          "domain:chatgpt.com"
         ]
       },
       {
         "type": "field",
-        "inboundTag":["main"],
+        "inboundTag": [
+          "main"
+        ],
         "outboundTag": "direct",
         "ip": [
-            "127.0.0.1", 
-            "::1",
-            "8.8.8.8",
-            "8.8.4.4",
-            "1.1.1.1"
+          "8.8.8.8",
+          "8.8.4.4",
+          "1.1.1.1"
         ]
       },
       {
-        "type":"field",
-        "inboundTag":["main"],
-        "outboundTag":"warp",
-        "network":"tcp,udp"
-      },
-      {
         "type": "field",
-        "inboundTag": ["api"],
-        "outboundTag": "api"
+        "inboundTag": [
+          "main"
+        ],
+        "outboundTag": "warp",
+        "network": "tcp,udp"
       }
     ]
   }
 }
+
 </code></pre></div></div>
 
 <p>2.在nginx页面根目录下创建index.html，我这里是ubuntu，路径是：/usr/share/nginx/html/ ，内容如下：</p>

@@ -1,11 +1,11 @@
 
 /404/
 /atom.xml
-/search/
 /about/
-/tags/
-/categories/
 /archives/
+/categories/
+/search/
+/tags/
 /
 /search/search.json
 /sitemap.txt
